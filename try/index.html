@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spider Crane simulation</title>
+<meta name="description" content="Run the Spider Crane in 3D: a boxed-in car downtown, a mountain ditch in a storm, a dead pickup and an overturned big rig. Patent pending, invented by Jarret Orcutt.">
+<link rel="canonical" href="https://jarretaorcutt.github.io/spider-crane/try/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<header><h1><a href="../">Spider Crane</a></h1><nav aria-label="Jobs"><button data-v="downtown">Downtown</button><button data-v="ditch">Mountain ditch</button><button data-v="junkyard">Junkyard run</button><button data-v="bigrig">Big rig</button><button data-v="grip">The grip</button><button data-v="truck">The truck</button></nav></header>
+<main id="app">
+  <section id="stage" aria-label="3D view"><canvas id="c"></canvas><div id="tags"></div><p id="load">Loading</p>
+    <div id="cams" hidden role="group" aria-label="Camera"><button data-c="auto">Follow</button><button data-c="spider">Spider</button><button data-c="top">Above</button><button data-c="free">Free</button></div></section>
+  <section id="dash" hidden>
+    <div id="job">
+      <div id="bar"><button id="play" class="main">Pause</button><button id="again">Restart</button><div role="group" aria-label="Speed" id="speed"><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="4">4×</button></div><ol id="steps"></ol></div>
+      <div class="cols" id="bigd">
+        <div><h2 id="bname"></h2><p id="bsay" aria-live="polite"></p>
+          <div class="sl"><label for="bmass">Rig weight <output id="bmassO"></output></label><input type="range" id="bmass" min="15000" max="60000" step="100"></div>
+          <div class="sl"><label for="bwind">Wind <output id="bwindO"></output></label><input type="range" id="bwind" min="0" max="50" step="1"></div>
+          <div class="sl"><label for="bshift">Cargo shift <output id="bshiftO"></output></label><input type="range" id="bshift" min="0" max="0.5" step="0.05"></div>
+          <label class="ck" for="bwet"><input type="checkbox" id="bwet"> Wet road</label><label class="ck" for="bair"><input type="checkbox" id="bair"> Air cushions</label>
+          <div class="brk"><button id="bcut">Cut a winch line</button><button id="bburst">Burst two cushions</button></div></div>
+        <div><h3>Who is doing the work</h3><div id="blines"></div><p class="mini">Bars end at each one's limit. The cushions lose push as they rise, so the crane and winches take over.</p></div>
+        <div id="bnums"></div>
+      </div>
+      <div class="cols" id="card">
+        <div><h2 id="pname"></h2><p id="psay" aria-live="polite"></p>
+          <div class="brk" id="jpre" role="group" aria-label="Which pickup"><button data-m="3610">Empty one-ton dually</button><button data-m="4110">Electric Hummer</button><button data-m="6350">Loaded to 14,000 lb</button></div>
+          <div class="sl"><label for="mass">Car weight <output id="massO"></output></label><input type="range" id="mass" min="1100" max="4500" step="20"></div>
+          <div class="sl"><label for="wind">Wind <output id="windO"></output></label><input type="range" id="wind" min="0" max="60" step="1"></div>
+          <div class="sl" id="mudR"><label for="mud">Mud <output id="mudO"></output></label><input type="range" id="mud" min="0" max="2" step=".1"></div>
+          <div class="sl" id="soilR"><label for="soil">Road shoulder <output id="soilO"></output></label><input type="range" id="soil" min="40" max="200" step="5"></div>
+          <label class="ck" for="sway"><input type="checkbox" id="sway" checked> Sway control</label>
+          <div class="brk"><button id="bgrip">Break a grip</button><button id="bline">Cut a line</button></div></div>
+        <div><h3>Pull on each line</h3><div id="lines"></div><div id="haulR"><h3>Ground winch</h3><div class="ln"><span>Pull</span><i><b></b></i><span></span></div></div><p class="mini" id="lnote">Line bars end at 22.8 kN, one fifth of what the rope breaks at. The winch stops itself at 45 kN.</p></div>
+        <div id="nums"></div>
+      </div>
+    </div>
+    <div id="gripd">
+      <div class="cols">
+        <div><h2 id="gv" aria-live="polite"></h2><p id="gsay"></p><div id="gpre" role="group" aria-label="Situation"><button data-p="lift">Normal lift</button><button data-p="small">Small car</button><button data-p="wide">Wide tire</button><button data-p="flat">Flat tire</button><button data-p="slope">On a slope</button><button data-p="fail">Grip fails</button><button data-p="open">Open</button></div></div>
+        <div>
+          <div class="sl"><label for="ga">Car slope <output id="gaO"></output></label><input type="range" id="ga" min="0" max="70" step="1" value="0"></div>
+          <div class="sl"><label for="gf">Wheel load <output id="gfO"></output></label><input type="range" id="gf" min="1" max="17" step="0.1" value="5"></div>
+          <div class="sl"><label for="gr">Tire size <output id="grO"></output></label><input type="range" id="gr" min="21.5" max="33" step="0.1" value="26"></div>
+          <div class="sl"><label for="gw">Tire width <output id="gwO"></output></label><input type="range" id="gw" min="155" max="285" step="5" value="225"></div>
+          <div class="sl"><label for="gm">Mud depth <output id="gmO"></output></label><input type="range" id="gm" min="0" max="10" step="0.5" value="0"></div>
+          <label class="ck" for="gq"><input type="checkbox" id="gq"> Flat tire</label></div>
+        <div><h3>Where the load goes</h3><div id="gl"></div><div id="gn"></div></div>
+      </div>
+    </div>
+    <div id="show">
+      <div class="cols">
+        <div><h2>Try the crane</h2>
+          <div class="sl"><label for="swing">Swing <output id="swingO"></output></label><input type="range" id="swing" min="0" max="150" value="62"></div>
+          <div class="sl"><label for="reach">Reach <output id="reachO"></output></label><input type="range" id="reach" min="3.3" max="7.6" step=".1" value="6"></div>
+          <div class="sl"><label for="high">Head height <output id="highO"></output></label><input type="range" id="high" min="2.2" max="5" step=".1" value="3.5"></div>
+          <label class="ck" for="jack"><input type="checkbox" id="jack" checked> Jacks down</label> <label class="ck" for="lab"><input type="checkbox" id="lab" checked> Labels</label></div>
+        <div><h3>What it's carrying</h3><div id="kits" role="group" aria-label="Load"><button data-k="car">Car</button><button data-k="tree">Fallen tree</button><button data-k="pole">Power pole</button><button data-k="supply">Building supplies</button></div><p id="kitsay"></p></div>
+        <dl id="spec"></dl>
+      </div>
+    </div>
+  </section>
+</main>
+</main>
+<p id="legal">Patent pending. Invented by Jarret Orcutt. A computer simulation, not a built machine.</p>
+<script type="module">
+// Let the page finish loading and paint before the heavy 3D work starts, so a host waiting for it isn't kept waiting.
+const go = () => requestAnimationFrame(() => setTimeout(() => import('./main.js').catch(e => { console.error(e); document.querySelector('#load').textContent = 'The 3D view could not load. Try reloading the page.'; }), 400));
+if (new URLSearchParams(location.search).has('shot')) await import('./main.js'); else if (document.readyState === 'complete') go(); else addEventListener('load', go);
+</script>
+</body></html>
