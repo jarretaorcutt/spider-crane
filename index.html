@@ -1,24 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spider Crane: a robot that lifts the car so nobody stands on the shoulder</title>
-<meta name="description" content="Spider Crane is a patent-pending vehicle recovery robot invented by Jarret Orcutt. It hangs from a truck's crane, comes down over a car and lifts it by the tires. Drive the 3D simulation in your browser.">
+<title>Spider Crane: a self-driving recovery truck that lifts the car itself</title>
+<meta name="description" content="Spider Crane is a patent-pending electric, self-driving recovery truck invented by Jarret Orcutt. Its crane lowers a robot over a car, lifts it by the tires and loads it. Drive the 3D simulation in your browser.">
 <meta name="theme-color" content="#12171b">
 <link rel="canonical" href="https://jarretaorcutt.github.io/spider-crane/">
-<meta property="og:type" content="website"><meta property="og:title" content="Spider Crane, patent pending"><meta property="og:description" content="A robot that lifts the car, so nobody has to stand on the shoulder. Invented by Jarret Orcutt. Drive the 3D simulation in your browser."><meta property="og:url" content="https://jarretaorcutt.github.io/spider-crane/"><meta property="og:image" content="https://jarretaorcutt.github.io/spider-crane/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Spider Crane, patent pending"><meta property="og:description" content="A self-driving recovery truck that lifts the car itself, so nobody has to stand on the shoulder. Invented by Jarret Orcutt. Drive the 3D simulation in your browser."><meta property="og:url" content="https://jarretaorcutt.github.io/spider-crane/"><meta property="og:image" content="https://jarretaorcutt.github.io/spider-crane/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Spider Crane","description":"A patent-pending robot that hangs from a truck's crane and lifts vehicles by their tires, shown as a 3D physics simulation.","url":"https://jarretaorcutt.github.io/spider-crane/","creator":{"@type":"Person","name":"Jarret Orcutt","jobTitle":"Inventor","url":"https://jarretaorcutt.github.io/","sameAs":["https://www.linkedin.com/in/jarret-orcutt"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Spider Crane","description":"A patent-pending electric, self-driving recovery truck that lifts vehicles by their tires, shown as a 3D physics simulation.","url":"https://jarretaorcutt.github.io/spider-crane/","creator":{"@type":"Person","name":"Jarret Orcutt","jobTitle":"Inventor","url":"https://jarretaorcutt.github.io/","sameAs":["https://www.linkedin.com/in/jarret-orcutt"]}}</script>
 </head><body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="mark" href="#main">Spider Crane</a><nav aria-label="Page"><a href="#try">Try it</a><a href="#watch">Watch</a><a href="#inventor">Inventor</a><a href="#license">License it</a></nav></header>
+<header class="top"><a class="mark" href="#main">Spider Crane</a><nav aria-label="Page"><a href="#truck">The truck</a><a href="#try">Try it</a><a href="#watch">Watch</a><a href="#inventor">Inventor</a><a href="#license">License it</a></nav></header>
 <main id="main">
   <section class="hero">
     <img src="img/hero.jpg" width="2400" height="1350" alt="Simulation: in a rainstorm, a robot with long legs hangs from a truck's crane and holds a red car by its tires above a roadside ditch." fetchpriority="high">
     <div class="say"><p class="by">Invented by Jarret Orcutt. Patent pending.</p><h1>It lifts the car.<br>Nobody stands on the shoulder.</h1>
-      <p>The Spider Crane is a robot that hangs from a truck's crane. It comes down over a car, takes hold of all four tires and lifts.</p>
+      <p>The Spider Crane is an electric, self-driving recovery truck. Its crane lowers a robot over the car, takes hold of all four tires and loads it on the deck.</p>
       <p class="go"><a class="btn" href="try/#ditch">Run the ditch rescue</a><a class="btn quiet" href="#watch">Watch 30 seconds</a></p></div>
+  </section>
+
+  <section class="truck" id="truck" aria-labelledby="t0">
+    <div class="head"><h2 id="t0">One truck does the whole job</h2><p>It drives itself there, frees the car, loads it and hauls it away. The truck, crane, robot and controls are designed as one machine.</p></div>
+    <a href="try/#truck"><img src="img/truck.jpg" width="1800" height="900" loading="lazy" alt="The full recovery truck: a white and red front end, a flat deck, a red crane, and the robot holding a blue car."></a>
+    <ul><li><b>Drives itself</b>Nobody rides in it. A person can watch and step in from somewhere safe.</li><li><b>Runs on batteries</b>They power the wheels, the crane, the winches and the robot.</li><li><b>Tests the ground</b>Each jack presses down hard first. If the ground gives, it won't lift.</li><li><b>Pulls, then lifts</b>A winch drags a car up a slope before the crane takes over.</li></ul>
+    <p class="note"><a href="try/#truck">Walk around the truck in 3D</a></p>
   </section>
 
   <section class="jobs" id="try" aria-labelledby="t1">
@@ -30,7 +37,7 @@
       <a class="job" href="try/#bigrig"><img src="img/bigrig.jpg" width="1200" height="900" loading="lazy" alt="Red air cushions and a crane roll an overturned trailer back toward its wheels."><span><b>Overturned big rig</b>A bigger truck rolls it back up with cushions, winches and a crane.</span></a>
       <a class="job" href="try/#grip"><img src="img/grip.jpg" width="1200" height="900" loading="lazy" alt="Close view of two steel fingers cradling a tire."><span><b>The grip, up close</b>Try a small car, a wide tire or a flat one.</span></a>
     </div>
-    <p class="note">Best on a computer. A phone may run it slowly. <a href="try/#truck">Or just walk around the truck</a>.</p>
+    <p class="note">Best on a computer. A phone may run it slowly.</p>
   </section>
 
   <section class="watch" id="watch" aria-labelledby="t2">
@@ -53,7 +60,7 @@
 
   <section class="deal" id="license" aria-labelledby="t4">
     <div><h2 id="t4">Build it with me</h2>
-      <p>I'm looking for one company that already makes recovery equipment to license the design, build it and test it. I stay on as the inventor.</p>
+      <p>I'm offering the full truck: the self-driving truck, the crane, the robot and the controls. I want one company to license the design, build it and test it. I stay on as the inventor.</p>
       <p class="go"><a class="btn" href="https://www.linkedin.com/in/jarret-orcutt">Message me on LinkedIn</a><a class="btn quiet" href="mailto:Jarret.a.orcutt@gmail.com?subject=Spider%20Crane">Email me</a></p></div>
     <div class="true"><h3>Where it stands</h3>
       <p>Everything here is a computer simulation. Nothing has been built, and a licensed engineer has not checked it yet. A provisional patent application is on file. No patent has been granted.</p></div>
